@@ -4,11 +4,65 @@ final class Algorithms {
 
   static Metrics combSort(int[] array, int size) {
     Metrics metrics = new Metrics();
+    if (size <= 1) {
+      return metrics;
+    }
+
+    int gap = size;
+    int sorted = 0;
+
+    while (gap > 1 || sorted == 0) {
+      metrics.loops++;
+
+      gap = (gap * 10) / 13;
+      if (gap < 1) {
+        gap = 1;
+      }
+
+      sorted = 1;
+      int index = 0;
+
+      while (index + gap < size) {
+        metrics.loops++;
+        metrics.comparisons++;
+
+        if (array[index] > array[index + gap]) {
+          swap(array, index, index + gap, metrics);
+          sorted = 0;
+        }
+
+        index = index + 1;
+      }
+    }
+
     return metrics;
   }
 
   static Metrics gnomeSort(int[] array, int size) {
     Metrics metrics = new Metrics();
+    if (size <= 1) {
+      return metrics;
+    }
+
+    int index = 1;
+
+    while (index < size) {
+      metrics.loops++;
+      metrics.comparisons++;
+
+      if (array[index - 1] <= array[index]) {
+        index = index + 1;
+      } else {
+        swap(array, index - 1, index, metrics);
+
+        if (index > 1) {
+          index = index - 1;
+        } else {
+          index = 1;
+        }
+      }
+    }
+
     return metrics;
   }
 
