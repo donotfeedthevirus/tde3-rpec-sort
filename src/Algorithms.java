@@ -68,6 +68,21 @@ final class Algorithms {
 
   static Metrics bucketSort(int[] array, int size) {
     Metrics metrics = new Metrics();
+    if (size <= 1) {
+      return metrics;
+    }
+
+    int minValue = Buckets.findMin(array, size, metrics);
+    int maxValue = Buckets.findMax(array, size, metrics);
+    int width = Buckets.computeWidth(minValue, maxValue);
+
+    int[][] buckets = new int[Buckets.BUCKET_COUNT][size];
+    int[] sizes = new int[Buckets.BUCKET_COUNT];
+
+    Buckets.distribute(array, size, minValue, width, buckets, sizes, metrics);
+    Buckets.sortBuckets(buckets, sizes, metrics);
+    Buckets.collect(array, size, buckets, sizes, metrics);
+
     return metrics;
   }
 
